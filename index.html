@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Surprise For You</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #1b0b0d;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Georgia, serif;
+      padding: 12px;
+    }
+    .phone {
+      width: 100%;
+      max-width: 410px;
+      min-height: 700px;
+      background: linear-gradient(160deg, #f3e2c4, #e3c699, #cfa874);
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.65);
+      padding: 24px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step {
+      display: none;
+      width: 100%;
+      text-align: center;
+      z-index: 2;
+    }
+    .step.active { display: block; }
+    .flowers-top { font-size: 26px; margin-bottom: 10px; }
+    .flowers-bottom { font-size: 26px; margin-top: 14px; }
+    .card {
+      background: rgba(255, 249, 236, 0.88);
+      border: 1.5px solid rgba(122, 9, 24, 0.45);
+      border-radius: 12px;
+      padding: 28px 18px;
+      color: #38070d;
+      box-shadow: 0 8px 20px rgba(56, 7, 13, 0.18);
+    }
+    h1, h2 {
+      font-style: italic;
+      color: #38070d;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 34px; line-height: 1.15; }
+    h2 { font-size: 26px; line-height: 1.2; }
+    .go-btn {
+      margin-top: 20px;
+      background: linear-gradient(180deg, #911022, #5c0510);
+      color: #fff6ea;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 34px;
+      font-size: 22px;
+      font-family: Georgia, serif;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(92, 5, 16, 0.4);
+    }
+    .balloons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .b-box {
+      height: 135px;
+      border-radius: 12px;
+      background: rgba(255, 249, 236, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+    .balloon {
+      width: 78px;
+      height: 92px;
+      border-radius: 50% 50% 48% 48%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      box-shadow: inset -6px -8px 14px rgba(0,0,0,0.22), 0 8px 14px rgba(0,0,0,0.2);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .balloon.red { background: radial-gradient(circle at 30% 30%, #c81d32, #6b0511); }
+    .balloon.cream { background: radial-gradient(circle at 30% 30%, #fffaf0, #d4bc94); color: #5c0510; }
+    .balloon.popped { transform: scale(1.35); opacity: 0; pointer-events: none; }
+    .emoji-ans {
+      position: absolute;
+      font-size: 46px;
+      display: none;
+    }
+    .emoji-ans.show { display: block; }
+    .waiting-txt {
+      margin-top: 14px;
+      font-style: italic;
+      font-weight: bold;
+      font-size: 20px;
+      color: #7a0918;
+      min-height: 28px;
+    }
+    .envelope {
+      margin: 18px auto;
+      width: 220px;
+      height: 140px;
+      background: linear-gradient(145deg, #d7b585, #b48952);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.3);
+    }
+    .seal {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #7a0918;
+      color: #ffe8ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+    }
+    .letter {
+      text-align: left;
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #38070d;
+    }
+    .letter p { margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <!-- Step 1 -->
+    <div id="s1" class="step active">
+      <div class="flowers-top">&#127982;&#127801;&#129293;&#128214;</div>
+      <div class="card">
+        <h1>A Little<br>Surprise<br>For You</h1>
+        <p style="color:#7a0918; margin-top:8px;">&#9829;</p>
+        <button class="go-btn" onclick="showStep(2)">Go &gt;</button>
+      </div>
+      <div class="flowers-bottom">&#127801;&#129293;&#127801;&#129293;</div>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="s2" class="step">
+      <div class="flowers-top">&#127801;&#129293;&#127801;&#129293;</div>
+      <div class="card">
+        <h2>Click on each<br>balloon and<br>pop them all.</h2>
+        <div class="balloons">
+          <div class="b-box" onclick="popB(0)">
+            <div id="b0" class="balloon red">POP</div>
+            <div id="e0" class="emoji-ans">&#129392;</div>
+          </div>
+          <div class="b-box" onclick="popB(1)">
+            <div id="b1" class="balloon cream">POP</div>
+            <div id="e1" class="emoji-ans">&#128578;</div>
+          </div>
+          <div class="b-box" onclick="popB(2)">
+            <div id="b2" class="balloon cream">POP</div>
+            <div id="e2" class="emoji-ans">&#129303;</div>
+          </div>
+          <div class="b-box" onclick="popB(3)">
+            <div id="b3" class="balloon red">POP</div>
+            <div id="e3" class="emoji-ans">&#129395;</div>
+          </div>
+        </div>
+        <div id="waitMsg" class="waiting-txt"></div>
+      </div>
+      <div class="flowers-bottom">&#127801;&#129293;&#127801;&#129293;</div>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="s3" class="step">
+      <div class="flowers-top">&#127801;&#129293;&#127801;</div>
+      <div class="card">
+        <h1>You are<br><span style="font-size:42px;">Special</span><br>for me</h1>
+        <p style="color:#7a0918; margin-top:8px;">&#9825;</p>
+        <button class="go-btn" onclick="showStep(4)">Go &gt;</button>
+      </div>
+      <div class="flowers-bottom">&#129293;&#127801;&#129293;</div>
+    </div>
+
+    <!-- Step 4 -->
+    <div id="s4" class="step">
+      <div class="flowers-top">&#127801;&#129293;&#127801;</div>
+      <div class="card">
+        <h2>A message<br>for you...</h2>
+        <div class="envelope" onclick="openEnv()">
+          <div class="seal">&#9825;</div>
+        </div>
+        <p style="font-style:italic; font-size:20px; font-weight:bold;">Click on the<br>envelope to open.</p>
+      </div>
+      <div class="flowers-bottom">&#129293;&#127801;&#129293;</div>
+    </div>
+
+    <!-- Step 5 -->
+    <div id="s5" class="step">
+      <div class="flowers-top">&#127801;&#129293;&#127801;</div>
+      <div class="card">
+        <h1>Happy Birthday</h1>
+        <p style="color:#7a0918; margin-bottom:10px;">&#9825;</p>
+        <div class="letter">
+          <p>May Allah always keep you happy, healthy and blessed. May He fill your life with peace, success and endless happiness. May all your good prayers be accepted, and may your coming years bring many new opportunities, achievements and reasons to smile.</p>
+          <p><strong>You are special to me.</strong><br>Whether we stay in touch or not, whether we talk or our conversations become less frequent, that will never change. You will always have a special place in my heart. &#9825;</p>
+        </div>
+      </div>
+      <div class="flowers-bottom">&#129293;&#127801;&#129293;</div>
+    </div>
+  </div>
+
+  <script>
+    var popped = [false, false, false, false];
+    var count = 0;
+
+    function showStep(n) {
+      var steps = document.querySelectorAll(".step");
+      for (var i = 0; i < steps.length; i++) {
+        steps[i].classList.remove("active");
+      }
+      document.getElementById("s" + n).classList.add("active");
+    }
+
+    function popB(idx) {
+      if (popped[idx]) return;
+      popped[idx] = true;
+      count++;
+      document.getElementById("b" + idx).classList.add("popped");
+      document.getElementById("e" + idx).classList.add("show");
+      document.getElementById("waitMsg").textContent = "Something waiting for you";
+      if (count === 4) {
+        setTimeout(function () { showStep(3); }, 1100);
+      }
+    }
+
+    function openEnv() {
+      showStep(5);
+    }
+  </script>
+</body>
+</html>
